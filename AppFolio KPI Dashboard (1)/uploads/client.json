@@ -1,0 +1,80 @@
+{
+  "client": {
+    "name": "Rental Zebra",
+    "tagline": "Renting so simple it's black & white",
+    "brand": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF",
+      "accent": "#1A1A1A",
+      "muted": "#6B6B6B",
+      "border": "#E5E5E5",
+      "bg": "#FAFAFA",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "danger": "#DC2626"
+    }
+  },
+  "regions": [
+    {
+      "id": "central_ca",
+      "label": "Central CA",
+      "description": "Merced & Surrounding Areas",
+      "states": ["CA"],
+      "cities": [
+        "Merced", "Atwater", "Winton", "Livingston", "Le Grand", "Planada",
+        "Delhi", "Hilmar", "Stevinson", "Turlock", "Modesto", "Ceres",
+        "Patterson", "Newman", "Gustine", "Los Banos", "Dos Palos",
+        "Chowchilla", "Madera", "Fresno", "Clovis", "Mariposa"
+      ]
+    },
+    {
+      "id": "bay_area",
+      "label": "Bay Area",
+      "description": "East Bay, Sonoma/Marin, Solano",
+      "states": ["CA"],
+      "cities": [
+        "Oakland", "Berkeley", "Alameda", "Fremont", "Hayward", "San Leandro",
+        "Pleasanton", "Livermore", "Dublin", "Walnut Creek", "Concord",
+        "Richmond", "Antioch", "Pittsburg", "Brentwood",
+        "Santa Rosa", "Petaluma", "Rohnert Park", "Sonoma", "Windsor", "Healdsburg",
+        "San Rafael", "Novato", "San Anselmo", "Mill Valley", "Corte Madera", "Larkspur",
+        "Fairfield", "Vacaville", "Vallejo", "Benicia", "Dixon", "Suisun City", "American Canyon"
+      ]
+    },
+    {
+      "id": "tx_or",
+      "label": "TX & OR",
+      "description": "Texas & Oregon",
+      "states": ["TX", "OR"],
+      "cities": []
+    },
+    {
+      "id": "commercial",
+      "label": "Commercial",
+      "description": "Commercial properties (all regions)",
+      "states": [],
+      "cities": [],
+      "match_by": "is_commercial"
+    }
+  ],
+  "api": {
+    "base_url_template": "https://{subdomain}.rentvine.com/api/manager",
+    "subdomain": "rentalzebra",
+    "cache_seconds": 60,
+    "page_size": 25,
+    "parallel_pages": 5,
+    "request_timeout_seconds": 30
+  },
+  "dashboard": {
+    "tabs": ["occupancy", "delinquency", "maintenance", "applications"],
+    "default_tab": "occupancy",
+    "show_delta_strip": true,
+    "show_trend_charts": true
+  },
+  "targets": {
+    "occupancy_pct": 95,
+    "collection_pct": 98,
+    "wo_completion_pct": 70,
+    "app_approval_pct": 40
+  }
+}

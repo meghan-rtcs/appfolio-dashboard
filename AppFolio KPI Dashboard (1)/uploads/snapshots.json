@@ -1,0 +1,180 @@
+[
+  {
+    "date": "2026-04-23",
+    "portfolio": {
+      "occupancy_pct": 0.0,
+      "total_delinquent": 0.0,
+      "collection_pct": 0.0,
+      "wo_open": 0,
+      "wo_closed": 0,
+      "apps_total": 0,
+      "apps_approved": 0
+    },
+    "regions": {
+      "bay_area": {
+        "occupancy_pct": 0.0,
+        "total_delinquent": 0.0,
+        "collection_pct": 0.0,
+        "wo_open": 0,
+        "wo_closed": 0,
+        "apps_total": 0,
+        "apps_approved": 0
+      },
+      "tx_or": {
+        "occupancy_pct": 0.0,
+        "total_delinquent": 0.0,
+        "collection_pct": 0.0,
+        "wo_open": 0,
+        "wo_closed": 0,
+        "apps_total": 0,
+        "apps_approved": 0
+      },
+      "central_ca": {
+        "occupancy_pct": 0.0,
+        "total_delinquent": 0.0,
+        "collection_pct": 0.0,
+        "wo_open": 0,
+        "wo_closed": 0,
+        "apps_total": 0,
+        "apps_approved": 0
+      },
+      "commercial": {
+        "occupancy_pct": 0.0,
+        "total_delinquent": 0.0,
+        "collection_pct": 0.0,
+        "wo_open": 0,
+        "wo_closed": 0,
+        "apps_total": 0,
+        "apps_approved": 0
+      },
+      "unassigned": {
+        "occupancy_pct": 0.0,
+        "total_delinquent": 0.0,
+        "collection_pct": 0.0,
+        "wo_open": 0,
+        "wo_closed": 0,
+        "apps_total": 0,
+        "apps_approved": 0
+      }
+    }
+  },
+  {
+    "date": "2026-04-24",
+    "portfolio": {
+      "occupancy_pct": 85.0,
+      "occupied_units": 958,
+      "vacant_units": 158,
+      "pending_move_in_units": 11,
+      "total_delinquent": 131825.55,
+      "collection_pct": 92.7,
+      "wo_open": 1467,
+      "wo_closed": 4713,
+      "apps_total": 0,
+      "apps_approved": 0,
+      "month_to_month": 301,
+      "fixed_term": 657,
+      "active_leases": 958,
+      "renewals_due_30": 151,
+      "renewals_due_60": 169,
+      "renewals_due_90": 186,
+      "active_evictions": 4
+    },
+    "regions": {
+      "bay_area": {
+        "occupancy_pct": 84.1,
+        "occupied_units": 69,
+        "vacant_units": 11,
+        "pending_move_in_units": 2,
+        "total_delinquent": 4969.46,
+        "collection_pct": 97.2,
+        "wo_open": 122,
+        "wo_closed": 326,
+        "apps_total": 0,
+        "apps_approved": 0,
+        "month_to_month": 19,
+        "fixed_term": 50,
+        "active_leases": 69,
+        "renewals_due_30": 13,
+        "renewals_due_60": 16,
+        "renewals_due_90": 16,
+        "active_evictions": 0
+      },
+      "tx_or": {
+        "occupancy_pct": 87.2,
+        "occupied_units": 197,
+        "vacant_units": 29,
+        "pending_move_in_units": 0,
+        "total_delinquent": 23073.76,
+        "collection_pct": 93.7,
+        "wo_open": 307,
+        "wo_closed": 1138,
+        "apps_total": 0,
+        "apps_approved": 0,
+        "month_to_month": 52,
+        "fixed_term": 145,
+        "active_leases": 197,
+        "renewals_due_30": 58,
+        "renewals_due_60": 58,
+        "renewals_due_90": 60,
+        "active_evictions": 1
+      },
+      "central_ca": {
+        "occupancy_pct": 81.7,
+        "occupied_units": 446,
+        "vacant_units": 93,
+        "pending_move_in_units": 7,
+        "total_delinquent": 62535.93,
+        "collection_pct": 92.5,
+        "wo_open": 648,
+        "wo_closed": 2072,
+        "apps_total": 0,
+        "apps_approved": 0,
+        "month_to_month": 146,
+        "fixed_term": 300,
+        "active_leases": 446,
+        "renewals_due_30": 35,
+        "renewals_due_60": 46,
+        "renewals_due_90": 59,
+        "active_evictions": 1
+      },
+      "unassigned": {
+        "occupancy_pct": 0.0,
+        "occupied_units": 0,
+        "vacant_units": 0,
+        "pending_move_in_units": 0,
+        "total_delinquent": 0.0,
+        "collection_pct": 0.0,
+        "wo_open": 9,
+        "wo_closed": 5,
+        "apps_total": 0,
+        "apps_approved": 0,
+        "month_to_month": 0,
+        "fixed_term": 0,
+        "active_leases": 0,
+        "renewals_due_30": 0,
+        "renewals_due_60": 0,
+        "renewals_due_90": 0,
+        "active_evictions": 0
+      },
+      "commercial": {
+        "occupancy_pct": 90.1,
+        "occupied_units": 246,
+        "vacant_units": 25,
+        "pending_move_in_units": 2,
+        "total_delinquent": 41246.4,
+        "collection_pct": 90.1,
+        "wo_open": 381,
+        "wo_closed": 1172,
+        "apps_total": 0,
+        "apps_approved": 0,
+        "month_to_month": 84,
+        "fixed_term": 162,
+        "active_leases": 246,
+        "renewals_due_30": 45,
+        "renewals_due_60": 49,
+        "renewals_due_90": 51,
+        "active_evictions": 2
+      }
+    }
+  }
+]

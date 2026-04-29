@@ -1,0 +1,105 @@
+Update the Applications tab only on the Rental Zebra dashboard to pull real data from the Aptly Core API. No other tabs should be changed.
+API Details
+Endpoint: GET https://core-api.getaptly.com/api/board/SCLb4dutFrPpidLMJ
+Auth header: x-token: MerOemBswKjUx2RUyZI88eJm30ivwm0Kg4JOU2zQg7c=
+Pagination: ?page=0&pageSize=100&includeArchived=true — increment page until you've fetched all records. The response includes a count field for the total. There are ~1,870 total records.
+Data Fetching Strategy
+Fetch ALL pages server-side on load (or on a cache/refresh interval). Each response returns { data: [...cards], count, page, pageSize }. Loop through pages until all cards are retrieved. Then compute all metrics client-side from the full dataset.
+Important: Filter for YTD data using the appCreated field (ISO date string on each card), NOT the updatedAtMin query param — that filters by last updated, not creation date. Use appCreated >= "2026-01-01" for YTD metrics.
+Field Mapping for Each Widget
+1. APPLICATIONS · 30D (top left card)
+
+Big number: Count of cards where appCreated is within the last 30 days
+"+X" badge: Change vs prior 30-day period
+Subtext: Count where appStatusIsApproved === true within same 30d window → "X approved"
+
+2. APPROVAL % (top card, red/green)
+
+Formula: (cards where appStatusIsApproved === true) / (cards where appStatus.uuid is NOT "app-incomplete" AND NOT "pending-screening") — i.e. only count decided applications in the denominator, not incomplete or still-in-progress ones
+"X of Y" subtext: approved count of decided count
+Color logic: Red/BELOW TARGET if below 60%, green if above (adjust threshold as needed)
+
+3. IN SCREENING (top card)
+
+Big number: Count of cards where appStatus.uuid === "pending-screening" AND archived === false
+Badge: "IN PIPELINE"
+Subtext: "X pending"
+
+4. CONVERTED → LEASE (top right card)
+
+Big number: Count of cards where appStatusIsApproved === true AND (startDate is not null/empty OR rent is populated) — meaning they have an actual lease offer
+Subtext: Conversion rate = converted / total approved → "X.X% conversion"
+Badge: "SIGNED"
+
+5. APPLICATION TREND (line chart)
+
+X-axis: Dates
+Y-axis: Count of applications created per day (use appCreated field)
+Toggle: 30d and 90d buttons to switch the date range
+Filter: "All Regions" default, but if the By Region section has a selected region, filter the chart to match using xb9H3fqHdwPZrSght
+
+6. APPLICATION FUNNEL (status breakdown bar chart)
+
+Applied: Count where appStatus.uuid === "app-incomplete" (application started but not complete)
+In Screening: Count where appStatus.uuid === "pending-screening"
+Approved: Count where appStatusIsApproved === true
+Converted: Count where appStatusIsApproved === true AND lease offer exists (startDate or rent is populated)
+Show as horizontal progress bars with counts on the right
+
+7. BY REGION (clickable filter)
+
+Group all cards by xb9H3fqHdwPZrSght (this is the "Mirror Property Portfolio" field)
+Values look like "RZ: Sonoma", "RZ: Central Valley", etc.
+Show region name and count
+Clicking a region should filter all other widgets on this tab to that region
+
+8. APPROVAL BY REGION
+
+Same grouping by xb9H3fqHdwPZrSght
+For each region show: approval percentage and "approved/total" (e.g., "65.0% 13/20")
+Only count decided applications in the denominator (exclude app-incomplete and pending-screening)
+
+9. RECENT APPLICATIONS (list)
+
+Show the most recent 10 cards sorted by appCreated descending
+For each card show:
+
+Applicant name: appPrimaryApplicant[0].name
+Property: appLocation[0].name
+Status: appStatus.status
+Date: appCreated
+Region: xb9H3fqHdwPZrSght
+
+
+"Click to view all" links to expand or paginate
+
+Card Data Structure Reference
+Each card object has these key fields:
+{
+  cardId: "string",
+  name: "Application: First Last",
+  archived: boolean,
+  appCreated: "ISO date",
+  appStatus: { uuid: "pending-screening"|"app-incomplete"|etc, status: "human readable" },
+  appStatusIsApproved: boolean,
+  appPrimaryApplicant: [{ name: "string" }],
+  appLocation: [{ name: "property address" }],
+  appHousehold: "1 Adult, 2 Kids",
+  appMoveInDate: "ISO date",
+  appIncome: { amount: number, currency: "USD" },
+  appIncomeToRent: number,
+  appCreditRating: "string",
+  appCriminalMatches: number,
+  appEvictionMatches: number,
+  appQualityScoreAvg: number,
+  xb9H3fqHdwPZrSght: "RZ: Region Name",  // Mirror Property Portfolio = region
+  startDate: "ISO date or null",           // Offer Lease Start Date (indicates conversion)
+  rent: { amount: number } or null,        // Offer Rent (indicates conversion)
+  appPayments: [{ amount: { amount: number }, applicantName: "string" }]
+}
+Notes
+
+Money fields use { amount: NUMBER, currency: "USD" } where amount is in cents (5000 = $50.00)
+Status UUIDs seen so far: "pending-screening", "app-incomplete" — there may be others like "approved", "declined", "cancelled". Handle any unknown statuses gracefully.
+The appCancelled: true field indicates a cancelled application — exclude these from approval rate calculations.
+Some cards have no xb9H3fqHdwPZrSght value — group those as "Unassigned" in region views.

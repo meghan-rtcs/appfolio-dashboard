@@ -1,0 +1,19 @@
+{
+  "name": "appfolio-kpi-dashboard",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "AppFolio → Replit Postgres KPI dashboard. Express API + static frontend + Node sync worker.",
+  "scripts": {
+    "start":    "node server.js",
+    "schema":   "node db/apply-schema.js",
+    "sync":     "node db/sync-worker.js",
+    "sync:one": "node db/sync-worker.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.0",
+    "express": "^4.19.2",
+    "pg": "^8.11.5"
+  },
+  "engines": { "node": ">=18.0.0" }
+}

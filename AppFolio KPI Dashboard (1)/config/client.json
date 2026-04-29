@@ -1,0 +1,38 @@
+{
+  "client_id": "acme-pm",
+  "name": "Acme Property Management",
+  "tagline": "Portfolio KPI Dashboard",
+  "logo": { "initial": "A", "url": null },
+  "brand": { "primary": "#0f172a", "accent": "#2563eb" },
+  "appfolio": {
+    "vhost": "acmepm",
+    "base_url": "https://acmepm.appfolio.com/api/v2/reports"
+  },
+  "in_house_vendor_name": "Acme Properties LLC",
+  "property_groups": [
+    { "id": "all", "label": "All Properties", "appfolio_property_group_id": null },
+    { "id": "pg1", "label": "Property Group A", "appfolio_property_group_id": null },
+    { "id": "pg2", "label": "Property Group B", "appfolio_property_group_id": null },
+    { "id": "pg3", "label": "Property Group C", "appfolio_property_group_id": null }
+  ],
+  "_property_groups_note": "Set appfolio_property_group_id to the numeric Property Group ID from the client's AppFolio account. Labels are arbitrary — they don't have to be PM names. Configure however the client groups their portfolio (region, asset class, owner, etc).",
+  "targets": {
+    "occupancy_pct": 95,
+    "collection_pct": 98,
+    "wo_completion_pct": 70,
+    "noi_margin_pct": 40
+  },
+  "saved_reports": {
+    "rent_roll": null,
+    "delinquency": null,
+    "work_order": null,
+    "guest_card_inquiries": null,
+    "cash_flow_detail": null
+  },
+  "tabs_enabled": ["overview","leasing","delinquency","maintenance","financials"],
+  "sync": {
+    "auto_sync_time": "06:00",
+    "sync_history_from": "2020-01-01",
+    "default_date_range": "last_30_days"
+  }
+}

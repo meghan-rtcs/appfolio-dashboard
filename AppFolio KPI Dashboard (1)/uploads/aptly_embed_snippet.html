@@ -1,0 +1,66 @@
+<!--
+  RENTAL ZEBRA KPI DASHBOARD — APTLY EMBED SNIPPET
+
+  Aptly strips iframes, so this loads the dashboard HTML via fetch() and
+  injects it into a container div. CORS is enabled on the Flask app so this
+  works cross-origin.
+
+  1. Replace RENDER_URL below with your deployed Render URL.
+  2. Paste this entire block into an Aptly HTML/JS snippet widget.
+  3. That's it.
+-->
+
+<div id="rental-zebra-kpi-root" style="min-height:600px;">
+  <div style="text-align:center;padding:60px 20px;color:#737373;font-family:system-ui,sans-serif;">
+    <div style="font-size:14px;letter-spacing:0.08em;text-transform:uppercase;">Loading Rental Zebra Dashboard…</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var RENDER_URL = 'https://rental-zebra-dashboard.onrender.com';  // ← CHANGE ME
+  var root = document.getElementById('rental-zebra-kpi-root');
+
+  fetch(RENDER_URL + '/', { credentials: 'omit' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(function (html) {
+      // Strip out <html>/<body> wrappers; keep the #app div + its assets
+      var parser = new DOMParser();
+      var doc = parser.parseFromString(html, 'text/html');
+
+      // Absolute URLs for assets so they work when embedded
+      doc.querySelectorAll('link[href], script[src], a[href]').forEach(function (node) {
+        var attr = node.hasAttribute('href') ? 'href' : 'src';
+        var url = node.getAttribute(attr);
+        if (url && url.startsWith('/')) node.setAttribute(attr, RENDER_URL + url);
+      });
+
+      // Grab the app, stylesheets, and scripts
+      var app = doc.getElementById('app');
+      var modal = doc.getElementById('modal');
+      var styles = doc.querySelectorAll('link[rel="stylesheet"], style');
+      var scripts = doc.querySelectorAll('script');
+
+      root.innerHTML = '';
+      styles.forEach(function (s) { root.appendChild(s.cloneNode(true)); });
+      if (app) root.appendChild(app);
+      if (modal) root.appendChild(modal);
+
+      // Execute scripts (cloned scripts from innerHTML don't run)
+      scripts.forEach(function (s) {
+        var n = document.createElement('script');
+        if (s.src) n.src = s.src;
+        else n.textContent = s.textContent;
+        document.body.appendChild(n);
+      });
+    })
+    .catch(function (err) {
+      root.innerHTML =
+        '<div style="padding:40px;text-align:center;color:#dc2626;font-family:system-ui;">' +
+        '<strong>Could not load dashboard.</strong><br><br>' +
+        '<span style="color:#737373;font-size:13px;">' + err.message + '</span><br><br>' +
+        '<span style="font-size:12px;">Verify the Render service is running and RENDER_URL is set correctly.</span>' +
+        '</div>';
+    });
+})();
+</script>

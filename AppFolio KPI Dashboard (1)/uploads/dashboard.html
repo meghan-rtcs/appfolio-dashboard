@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rental Zebra · KPI Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<div id="app" data-endpoint="/api/kpis">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand-area">
+      <div class="logo-circle">Z</div>
+      <div>
+        <h1>Rental Zebra</h1>
+        <div class="sub">Portfolio Dashboard</div>
+      </div>
+    </div>
+    <div class="controls-column">
+      <div class="controls">
+        <span class="updated" id="updatedLabel"><span class="dot"></span><span>Loading…</span></span>
+        <div class="select range-select">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          <select id="rangeSelect">
+            <option value="7">Last 7 days</option>
+            <option value="14">Last 14 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="60">Last 60 days</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="refreshBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.5 9A9 9 0 0 0 5.6 5.6L1 10m22 4l-4.6 4.4A9 9 0 0 1 3.5 15"/></svg>
+          Refresh
+        </button>
+      </div>
+      <div class="filter-banner">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="8"/><line x1="12" y1="12" x2="12" y2="16"/>
+        </svg>
+        <span>Date filter currently only applies to the <strong>Applications</strong> tab — other tabs are point-in-time snapshots that will gain date comparisons as daily data builds up.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV TABS -->
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" data-tab="occupancy" role="tab">Occupancy</button>
+    <button class="nav-tab" data-tab="delinquency" role="tab">Delinquency</button>
+    <button class="nav-tab" data-tab="maintenance" role="tab">Maintenance</button>
+    <button class="nav-tab" data-tab="applications" role="tab">Applications</button>
+  </div>
+
+  <!-- PANELS -->
+  <section class="panel-view active" id="view-occupancy"></section>
+  <section class="panel-view" id="view-delinquency"></section>
+  <section class="panel-view" id="view-maintenance"></section>
+  <section class="panel-view" id="view-applications"></section>
+
+  <!-- LOADING / ERROR -->
+  <div class="state-loading" id="loading">
+    <div class="spinner"></div>
+    <p>Loading data from Rentvine…</p>
+    <p class="sub">First load may take 15–30 seconds on larger portfolios.</p>
+  </div>
+
+  <div class="state-error" id="errorBox" hidden>
+    <strong>Something went wrong.</strong>
+    <p id="errorMsg"></p>
+    <button class="btn btn-primary" onclick="window.RZ.load()">Retry</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>Rental Zebra · Powered by Rentvine</span>
+    <span id="recordCounts"></span>
+  </footer>
+</div>
+
+<!-- DRILL-DOWN MODAL -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-backdrop" onclick="window.RZ.closeModal()"></div>
+  <div class="modal-content" role="document">
+    <header class="modal-header">
+      <div>
+        <h2 id="modalTitle">Drill-down</h2>
+        <p id="modalSubtitle" class="modal-sub"></p>
+      </div>
+      <button class="modal-close" onclick="window.RZ.closeModal()" aria-label="Close">×</button>
+    </header>
+
+    <nav class="modal-tabs">
+      <button class="modal-tab active" data-modal-tab="table">Table</button>
+      <button class="modal-tab" data-modal-tab="chart">Chart</button>
+      <button class="modal-tab" data-modal-tab="by-region">By Region</button>
+    </nav>
+
+    <div class="modal-body">
+      <div class="modal-panel active" id="modal-table"></div>
+      <div class="modal-panel" id="modal-chart"></div>
+      <div class="modal-panel" id="modal-by-region"></div>
+    </div>
+  </div>
+</div>
+
+<script>window.RZ_CONFIG = {{ config | tojson }};</script>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
